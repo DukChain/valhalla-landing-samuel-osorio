@@ -1,0 +1,20 @@
+/* 1. Ocultar la flecha por defecto del navegador */
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 2. Poner una flecha o ícono propio */
+summary::after {
+  content: "+";
+  margin-left: 0.5rem;
+}
+
+/* 3. Cambiarla cuando está abierto */
+details[open] summary::after {
+  content: "−";
+}
