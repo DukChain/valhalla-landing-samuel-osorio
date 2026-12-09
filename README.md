@@ -7,7 +7,7 @@ Cohorte 8 plus
 ENLACES
 
 Repo: https://github.com/DukChain/valhalla-landing-samuel-osorio
-site: 
+site: https://dukchain.github.io/valhalla-landing-samuel-osorio/
 
 USO HERRAMIENTAS
 Iconos: heroicons
