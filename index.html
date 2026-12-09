@@ -3,21 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/styles.css">
     <title>Valhalla | Inicio</title>
+    <!--PLUS A-->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: { preflight: false },
+            theme: {
+                extend: {
+                    screens: { md: '913px', lg: '1200px' },
+                    colors: {
+                        bg: '#0D121C',
+                        surface: '#1C2333',
+                        footer: '#1E293B',
+                        accent: '#D6F98A',
+                        muted: '#8A93A6',
+                        'on-accent': '#0D121C',
+                        error: '#FF6B6B'
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    borderRadius: { card: '24px' }
+                }
+            }
+        }
+    </script>
 </head>
 <body>
     <header id="home">
         <section>
             <h2>Valhalla</h2>
         </section>
-        <nav>
-            <a href="index.html#home">Inicio</a>
-            <a href="index.html#about">Nosotros</a>
-            <a href="index.html#service">Servicios</a>
-            <a href="index.html#faq">Preguntas</a>
-            <a href="index.html#testimonials">Testimonios</a>
-            <a href="index.html#price">Precios</a>
+        <nav aria-label="Principal">
+            <details>
+                <summary>Menú</summary>
+                <a href="index.html#home">Inicio</a>
+                <a href="index.html#about">Nosotros</a>
+                <a href="index.html#service">Servicios</a>
+                <a href="index.html#faq">Preguntas</a>
+                <a href="index.html#testimonials">Testimonios</a>
+                <a href="index.html#price">Precios</a>
+            </details>
         </nav>
     </header>
     <main>
@@ -29,7 +58,7 @@
                 </hgroup>
                 <p>Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.</p>
                 <form action="#faq" method="post">
-                    <label for="email-hero"></label>
+                    <label for="email-hero" class="visually-hidden">Correo electrónico</label>
                     <input id="email-hero" name="email" type="email" placeholder="tu@correo.com"/>
                     <button type="submit">Suscribirme</button>
                 </form>
@@ -104,12 +133,13 @@
                 <h2>¿Cómo podemos ayudarte?</h2>
                 <p>Suscríbete a nuestro boletín y recibe novedades sobre seguridad y buenas prácticas.</p>
                 <form action="#faq" method="post">
-                <label for="email-question"></label>
+                <label for="email-question" class="visually-hidden">Correo electrónico</label>
                 <input id="email-question" name="email" type="email" placeholder="tu@correo.com"/>
                 <button type="submit">Suscribirme</button>
             </form>
             </article>
         </section>
+        <!--
         <section id="testimonials">
             <article>
                 <span>Testimonios</span>
@@ -142,15 +172,138 @@
                 </section>
             </article>
         </section>
+        -->
+        <section id="testimonials">
+            <article class="testimonials-heading">
+                <article>
+                    <span>Testimonios</span>
+                    <h2>Lo que dicen nuestros clientes</h2>
+                </article>
+                <nav class="testimonials-dots" aria-label="Testimonios">
+                    <a href="#testimonial-1" aria-label="Ver testimonio 1">1</a>
+                    <a href="#testimonial-2" aria-label="Ver testimonio 2">2</a>
+                    <a href="#testimonial-3" aria-label="Ver testimonio 3">3</a>
+                </nav>
+            </article>
+            <article class="testimonials-track">
+                <article id="testimonial-1">
+                    <header>
+                        <img src="./assets/Amelia.jpg" alt="Amelia Ortiz">
+                        <hgroup>
+                            <h3>Amelia Ortiz</h3>
+                            <p>Gerente general</p>
+                        </hgroup>
+                    </header>
+                    <p>Encontraron en una semana problemas que llevábamos meses sin ver. El reporte fue clarísimo.</p>
+                </article>
+                <article id="testimonial-2">
+                    <header>
+                        <img src="./assets/Jacobo.jpg" alt="Jacobo Restrepo">
+                        <hgroup>
+                            <h3>Jacobo Restrepo</h3>
+                            <p>CTO</p>
+                        </hgroup>
+                    </header>
+                    <p>Su revisión nos ayudó a lanzar la nueva versión sin incidentes. Ahora auditamos cada trimestre.</p>
+                </article>
+                <article id="testimonial-3">
+                    <header>
+                        <img src="./assets/Mariana.jpg" alt="Mariana Quintero">
+                        <hgroup>
+                            <h3>Mariana Quintero</h3>
+                            <p>Líder de producto</p>
+                        </hgroup>
+                    </header>
+                    <p>Por fin un reporte técnico que todo el equipo entiende. Las prioridades quedaron claras desde el día uno.</p>
+                </article>
+            </article>
+        </section>
         <!-- Seccion de PLUS A -->
+         <section id="price" class="mx-auto w-full max-w-6xl px-5 py-14 font-sans md:py-24">
+            <article class="mb-10 flex flex-col items-start gap-3 md:mb-14">
+                <p class="m-0 rounded-full bg-surface px-3 py-1 text-xs font-medium text-accent">Precios</p>
+                <h2 class="m-0 text-3xl font-semibold leading-tight text-white md:text-4xl">Planes para cada etapa de tu producto</h2>
+                <p class="m-0 text-muted">Elige el plan que mejor se ajuste a tu equipo.</p>
+            </article>
+            <ul class="m-0 grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3 md:gap-6">
+                <li>
+                <article class="relative flex h-full flex-col rounded-card bg-surface p-6 sm:p-8 ring-1 ring-white/10">
+                    <h3 class="m-0 text-lg font-semibold text-white">Básico</h3>
+                    <p class="m-0 mt-4 text-4xl font-bold text-white">40 USD</p>
+                    <p class="m-0 mt-1 text-sm text-muted">por repositorio al mes</p>
+                    <ul class="m-0 my-6 flex list-none flex-col gap-3 p-0">
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Auditoría de 1 repositorio
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Reporte con prioridades
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Soporte por correo
+                        </li>
+                    </ul>
+                    <a href="#faq" class="mt-auto rounded-full px-6 py-3 text-center text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none bg-white/10 text-white hover:bg-accent hover:text-on-accent">Elegir Básico</a>
+                </article>
+                </li>
+                <li>
+                <article class="relative flex h-full flex-col rounded-card bg-surface p-6 sm:p-8 ring-2 ring-accent">
+                    <p class="m-0 absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent">Más popular</p>
+                    <h3 class="m-0 text-lg font-semibold text-white">Pro</h3>
+                    <p class="m-0 mt-4 text-4xl font-bold text-white">70 USD</p>
+                    <p class="m-0 mt-1 text-sm text-muted">por repositorio al mes</p>
+                    <ul class="m-0 my-6 flex list-none flex-col gap-3 p-0">
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Auditoría con revisión humana
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Reporte con pasos de corrección
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Sesión de revisión con un auditor
+                        </li>
+                    </ul>
+                    <a href="#faq" class="mt-auto rounded-full px-6 py-3 text-center text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none bg-accent text-on-accent hover:brightness-110">Elegir Pro</a>
+                </article>
+                </li>
+                <li>
+                <article class="relative flex h-full flex-col rounded-card bg-surface p-6 sm:p-8 ring-1 ring-white/10">
+                    <h3 class="m-0 text-lg font-semibold text-white">Empresa</h3>
+                    <p class="m-0 mt-4 text-4xl font-bold text-white">110 USD</p>
+                    <p class="m-0 mt-1 text-sm text-muted">por repositorio al mes</p>
+                    <ul class="m-0 my-6 flex list-none flex-col gap-3 p-0">
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Auditoría continua del repositorio
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Auditor asignado a tu equipo
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Revisión de hallazgos en vivo
+                        </li>
+                    </ul>
+                    <a href="#faq" class="mt-auto rounded-full px-6 py-3 text-center text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none bg-white/10 text-white hover:bg-accent hover:text-on-accent">Elegir Empresa</a>
+                </article>
+                </li>
+            </ul>
+        </section>
     </main>
 
     <footer>
         <article>© 2026 Valhalla. Todos los derechos reservados.</article>
-        <nav><a href="">Nosotros</a>
-            <a href="">Servicios</a>
-            <a href="">Testimonios</a>
-            <a href="">Volver arriba ↑</a>
+        <nav aria-label="Pie de página">
+            <a href="#about">Nosotros</a>
+            <a href="#service">Servicios</a>
+            <a href="#testimonials">Testimonios</a>
+            <a href="#home">Volver arriba ↑</a>
         </nav>
     </footer>
 </body>

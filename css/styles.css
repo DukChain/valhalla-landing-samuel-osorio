@@ -1,4 +1,394 @@
-/* 1. Ocultar la flecha por defecto del navegador */
+/* ==========================================================
+   1. Tokens del sistema de diseño
+   ========================================================== */
+:root {
+  --color-bg: #0D121C;
+  --color-surface: #1C2333;
+  --color-footer: #1E293B;
+  --color-accent: #D6F98A;
+  --color-text: #FFFFFF;
+  --color-muted: #8A93A6;
+  --color-on-accent: #0D121C;
+  --color-error: #FF6B6B;
+
+  --font-main: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+
+  --gutter: max(1.25rem, calc((100% - 70rem) / 2));
+  --line-soft: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+/* ==========================================================
+   2. Reset y base (mobile-first)
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, blockquote, figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+main > section {
+  scroll-margin-top: 1rem;
+}
+
+main > section:not(#price) {
+  padding: 3.5rem var(--gutter);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Etiqueta tipo píldora (span sobre los títulos) */
+main span {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ==========================================================
+   3. Encabezado y navegación (menú móvil con <details>, sin JS)
+   ========================================================== */
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem var(--gutter);
+  background-color: var(--color-bg);
+}
+
+header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+header details {
+  text-align: right;
+}
+
+header summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+header summary::after {
+  content: "☰";
+  margin-left: 0;
+}
+
+header details[open] summary::after {
+  content: "✕";
+}
+
+header nav a {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: var(--color-accent);
+}
+
+header details[open] > a:first-of-type {
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================
+   4. Formularios (hero y boletín)
+   ========================================================== */
+form {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
+  transition: border-color 0.2s ease;
+}
+
+form:focus-within {
+  border-color: var(--color-accent);
+}
+
+form:has(input:user-invalid) {
+  border-color: var(--color-error);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+form input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+form input::placeholder {
+  color: var(--color-muted);
+}
+
+form input:focus-visible {
+  outline: none;
+}
+
+form input:user-invalid {
+  color: var(--color-error);
+}
+
+form button {
+  flex: none;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+form button:hover {
+  filter: brightness(1.08);
+}
+
+form button:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================
+   5. Hero
+   ========================================================== */
+.hero {
+  background:
+    radial-gradient(60rem 28rem at 15% 0%,
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent 70%);
+  text-align: center;
+}
+
+main > .hero {
+  padding-block: 4rem 5rem;
+}
+
+.hero article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero hgroup h1,
+.hero hgroup p {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero hgroup h1 {
+  color: var(--color-accent);
+}
+
+.hero > article > p {
+  max-width: 38rem;
+  color: var(--color-muted);
+}
+
+/* ==========================================================
+   6. Nosotros
+   ========================================================== */
+#about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+#about article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+#about article span {
+  margin-bottom: 0;
+}
+
+#about article p {
+  color: var(--color-muted);
+}
+
+#about article a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+#about article a:hover {
+  filter: brightness(1.08);
+  transform: translateX(4px);
+}
+
+#about > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* ==========================================================
+   7. Cómo funciona (servicios)
+   ========================================================== */
+#service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+#service > article:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+#service > article:first-child span {
+  margin-bottom: 0;
+}
+
+#service > article:first-child p {
+  color: var(--color-muted);
+}
+
+#service ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+#service li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+#service svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+#service h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#service li p {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================
+   8. Preguntas frecuentes + boletín
+   ========================================================== */
+#faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Acordeón nativo con <details> (sin JavaScript) */
 summary {
   list-style: none;
   cursor: pointer;
@@ -8,13 +398,301 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* 2. Poner una flecha o ícono propio */
 summary::after {
   content: "+";
   margin-left: 0.5rem;
 }
 
-/* 3. Cambiarla cuando está abierto */
 details[open] summary::after {
   content: "−";
+}
+
+#faq details {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+#faq details:first-child {
+  border-top: 1px solid var(--line-soft);
+}
+
+#faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+#faq summary::after {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#faq details p {
+  padding-bottom: 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+#faq > article:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+#faq > article:last-child h2 {
+  font-size: 1.5rem;
+}
+
+#faq > article:last-child p {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================
+   9. Testimonios (carrusel sin JavaScript)
+   ========================================================== */
+#testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.testimonials-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.testimonials-heading span {
+  margin-bottom: 0.75rem;
+}
+
+/* Indicadores circulares: enlaces a #testimonial-N */
+.testimonials-dots {
+  display: none;
+  gap: 0.75rem;
+}
+
+.testimonials-dots a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.testimonials-dots a:hover,
+#testimonials:has(#testimonial-1:target) a[href="#testimonial-1"],
+#testimonials:has(#testimonial-2:target) a[href="#testimonial-2"],
+#testimonials:has(#testimonial-3:target) a[href="#testimonial-3"],
+#testimonials:not(:has(.testimonials-track :target)) a[href="#testimonial-1"] {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Pista horizontal con scroll-snap */
+.testimonials-track {
+  display: grid;
+  gap: 1rem;
+}
+
+.testimonials-track article {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.testimonials-track header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0;
+  background: transparent;
+}
+
+.testimonials-track img {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+#testimonial-3 img {
+  object-position: 80% 25%;
+}
+
+.testimonials-track h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.testimonials-track hgroup p {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.testimonials-track p {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Tarjeta activa: la apuntada por :target o, si no hay ninguna, la primera */
+.testimonials-track article:target,
+.testimonials-track:not(:has(:target)) article:first-child {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.testimonials-track article:target hgroup p,
+.testimonials-track article:target blockquote p,
+.testimonials-track:not(:has(:target)) article:first-child hgroup p,
+.testimonials-track:not(:has(:target)) article:first-child blockquote p {
+  color: var(--color-on-accent);
+}
+
+/* ==========================================================
+   10. Pie de página
+   ========================================================== */
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem var(--gutter);
+  background-color: var(--color-footer);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+footer nav a {
+  transition: color 0.2s ease;
+}
+
+footer nav a:hover {
+  color: var(--color-text);
+}
+
+/* ==========================================================
+   11. Accesibilidad: reducir movimiento
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   12. Escritorio — breakpoint corporativo 913px
+   ========================================================== */
+@media (min-width: 913px) {
+  main > section:not(#price) {
+    padding-block: 5.5rem;
+  }
+
+  main > .hero {
+    padding-block: 6rem 7rem;
+  }
+
+  header {
+    align-items: center;
+    padding-block: 1.5rem;
+  }
+
+  /* El menú queda siempre visible en escritorio (navegadores con ::details-content).
+     En navegadores sin soporte se conserva el botón "Menú". */
+  @supports selector(::details-content) {
+    header summary {
+      display: none;
+    }
+
+    header details::details-content {
+      display: flex;
+      gap: 2rem;
+      content-visibility: visible;
+    }
+  }
+
+  #about,
+  #service,
+  #faq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+
+  #service {
+    align-items: center;
+  }
+
+  .testimonials-dots {
+    display: flex;
+  }
+ 
+  .testimonials-track {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-surface) transparent;
+  }
+ 
+  .testimonials-track article {
+    flex: 0 0 26rem;
+    scroll-snap-align: start;
+  }
+ 
+  /* Tarjeta activa: la apuntada por :target o, si no hay ninguna, la primera */
+  .testimonials-track article:target,
+  .testimonials-track:not(:has(:target)) article:first-child {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+ 
+  .testimonials-track article:target hgroup p,
+  .testimonials-track article:target blockquote p,
+  .testimonials-track:not(:has(:target)) article:first-child hgroup p,
+  .testimonials-track:not(:has(:target)) article:first-child blockquote p {
+    color: var(--color-on-accent);
+  }
+
+  footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }

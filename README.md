@@ -6,8 +6,8 @@ Cohorte 8 plus
 ***
 ENLACES
 
-Repo:
-site:
+Repo: https://github.com/DukChain/valhalla-landing-samuel-osorio
+site: 
 
 USO HERRAMIENTAS
 Iconos: heroicons
@@ -17,10 +17,13 @@ Imagenes: unplash (about-valhalla fue generada con AI)
 IMG
 
 375px
-
+![Imagen generada por Gemini](assets/tamanio-360-1.png)
+![Imagen generada por Gemini](assets/tamanio-360-2.png)
+![Imagen generada por Gemini](assets/tamanio-360-3.png)
 
 1440px
-
+![Imagen generada por Gemini](assets/tamanio-1440-1.png)
+![Imagen generada por Gemini](assets/tamanio-1440-2.png)
 
 ***
 Decisiones
@@ -35,7 +38,10 @@ Decisiones
 
 PLUS A
 
+Tailwind v3 
 
+Razon me parece mucho mas comodo, ya que aunque boostrap trae mucho predefinido me parece que tailwind aun siendo una version anterior (v3)
+es muy practico y eficiente a la hora de editar a gusto.
 
 
 
@@ -52,12 +58,9 @@ se pidio un mockup y wireframe para tener una imagen completa de la estructura q
 adicional me ayudo con la imagen de about-valhalla, el como hacer para que funcione el form y me mostro una alternativa a la sección de preguntas usando details y summary.
 
 
-La segunda, fue el css, en ella se hizo uso de 
+La segunda, fue el css, en ella se hizo uso de Claude, esta parte la hizo la AI porque como mencione anteriormente soy muy malo en diseño, entiendo completamente el css y las pocas cosas que hizo especiales las termine de comprender en el tiempo restante, no quiere decir que no sepa, se hacer css unicamente para una prueba de tiempo me tomaria 8 horas solo para que cada cosa quede como quiero.
 
-
-
-
-
+De igual manera no fue algo de que delege completamente, le pedi especificamente que usar y como hacerlo, siendo como "limitacion" no hacer modificacion en mi HTML unicamente adicionar los css.
 
 
 ***
@@ -65,3 +68,7 @@ PROMPTS
 
 GEMINI
 https://share.gemini.google/D7hj9V6vyZYi
+
+CLAUDE
+
+https://claude.ai/share/a5f85291-c5a7-4b25-b3d2-149e0b6be142
