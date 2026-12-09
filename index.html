@@ -3,35 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="./css/styles.css">
     <title>Valhalla | Inicio</title>
 </head>
 <body>
-    <header>
+    <header id="home">
         <section>
             <h2>Valhalla</h2>
         </section>
         <nav>
-            <a href="">Inicio</a>
-            <a href="">Nosotros</a>
-            <a href="">Servicios</a>
-            <a href="">Preguntas</a>
-            <a href="">Testimonios</a>
-            <a href="">Precios</a>
+            <a href="index.html#home">Inicio</a>
+            <a href="index.html#about">Nosotros</a>
+            <a href="index.html#service">Servicios</a>
+            <a href="index.html#faq">Preguntas</a>
+            <a href="index.html#testimonials">Testimonios</a>
+            <a href="index.html#price">Precios</a>
         </nav>
     </header>
     <main>
-        <section class="hero">
-            <hgroup>
-                <h1>Soluciones inteligentes </h1>
-                <p>para hacer crecer tu negocio en línea</p>
-            </hgroup>
-            <p>Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.</p>
-            <form action="#faq" method="post">
-                <label for="email-hero"></label>
-                <input id="email-hero" name="email" type="email" placeholder="tu@correo.com"/>
-                <button type="submit">Suscribirme</button>
-            </form>
+        <section class="hero" id="hero">
+            <article>
+                <hgroup>
+                    <h1>Soluciones inteligentes </h1>
+                    <p>para hacer crecer tu negocio en línea</p>
+                </hgroup>
+                <p>Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.</p>
+                <form action="#faq" method="post">
+                    <label for="email-hero"></label>
+                    <input id="email-hero" name="email" type="email" placeholder="tu@correo.com"/>
+                    <button type="submit">Suscribirme</button>
+                </form>
+            </article>
         </section>
         <section id="about">
             <article>
@@ -42,7 +44,7 @@
                   y pasos concretos para corregir.</p>
                 <a href="./index.html#service">Conoce más →</a>
             </article>
-            <img src="#" alt="ref">
+            <img src="./assets/about-valhalla.png" alt="Recurso informativo">
         </section>
         <section id="service">
             <article>
@@ -53,21 +55,28 @@
             <article>
                 <ul>
                     <li>
-                        <img src="" alt="">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                        <path fill-rule="evenodd" d="M9.808 4.057a.75.75 0 0 1 .92-.527l3.116.849a.75.75 0 0 1 .528.915l-.823 3.121a.75.75 0 0 1-1.45-.382l.337-1.281a23.484 23.484 0 0 0-3.609 3.056.75.75 0 0 1-1.07.01L6 8.06l-3.72 3.72a.75.75 0 1 1-1.06-1.061l4.25-4.25a.75.75 0 0 1 1.06 0l1.756 1.755a25.015 25.015 0 0 1 3.508-2.85l-1.46-.398a.75.75 0 0 1-.526-.92Z" clip-rule="evenodd" />
+                        </svg>
                         <section>
                             <h3>Publicación</h3>
                             <p>Planea, revisa y publica cada versión con controles de calidad automáticos.</p>
                         </section>
                     </li>
                     <li>
-                        <img src="" alt="">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                        <path d="M13.975 6.5c.028.276-.199.5-.475.5h-4a.5.5 0 0 1-.5-.5v-4c0-.276.225-.503.5-.475A5.002 5.002 0 0 1 13.974 6.5Z" />
+                        <path d="M6.5 4.025c.276-.028.5.199.5.475v4a.5.5 0 0 0 .5.5h4c.276 0 .503.225.475.5a5 5 0 1 1-5.474-5.475Z" />
+                        </svg>
                         <section>
                             <h3>Analítica</h3>
                             <p>Mide el rendimiento de tu aplicación y recibe reportes fáciles de entender.</p>
                         </section>
                     </li>
                     <li>
-                        <img src="" alt="">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                        <path d="M7.25 1.75a.75.75 0 0 1 1.5 0v1.5a.75.75 0 0 1-1.5 0v-1.5ZM11.536 2.904a.75.75 0 1 1 1.06 1.06l-1.06 1.061a.75.75 0 0 1-1.061-1.06l1.06-1.061ZM14.5 7.5a.75.75 0 0 0-.75-.75h-1.5a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 .75-.75ZM4.464 9.975a.75.75 0 0 1 1.061 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061ZM4.5 7.5a.75.75 0 0 0-.75-.75h-1.5a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 .75-.75ZM5.525 3.964a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 1.06-1.061l1.061 1.06ZM8.779 7.438a.75.75 0 0 0-1.368.366l-.396 5.283a.75.75 0 0 0 1.212.646l.602-.474.288 1.074a.75.75 0 1 0 1.449-.388l-.288-1.075.759.11a.75.75 0 0 0 .726-1.165L8.78 7.438Z" />
+                        </svg>
                         <section>
                             <h3>Acompañamiento</h3>
                             <p>Un auditor asignado resuelve tus dudas y revisa contigo cada hallazgo.</p>
@@ -108,7 +117,7 @@
             </article>
             <article>
                 <section>
-                    <img src="" alt="">
+                    <img src="./assets/Amelia.jpg" alt="empresarios">
                     <hgroup id="test">
                         <h3>Amelia Ortiz</h3>
                         <p>, Gerente general</p>
@@ -116,7 +125,7 @@
                     <p>Encontraron en una semana problemas que llevábamos meses sin ver. El reporte fue clarísimo.</p>
                 </section>
                 <section>
-                    <img src="" alt="">
+                    <img src="./assets/Jacobo.jpg" alt="empresarios">
                     <hgroup id="test">
                         <h3>Jacobo Restrepo</h3>
                         <p>, CTO</p>
@@ -124,7 +133,7 @@
                     <p>Su revisión nos ayudó a lanzar la nueva versión sin incidentes. Ahora auditamos cada trimestre.</p>
                 </section>
                 <section>
-                    <img src="" alt="">
+                    <img src="./assets/Mariana.jpg" alt="empresarios">
                     <hgroup id="test">
                         <h3>Mariana Quintero</h3>
                         <p>, Líder de producto</p>
@@ -133,7 +142,7 @@
                 </section>
             </article>
         </section>
-        
+        <!-- Seccion de PLUS A -->
     </main>
 
     <footer>
